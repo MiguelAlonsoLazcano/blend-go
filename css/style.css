@@ -530,14 +530,41 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
+  gap: 10px;
+  min-height: 62px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
   background: linear-gradient(135deg, #25D366, #1daa52);
   color: var(--white);
   font-size: 0.78rem;
   font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
   animation: pulse 2.8s ease-in-out infinite;
+}
+
+.floating-whatsapp:hover,
+.floating-whatsapp:focus-visible {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 20px 34px rgba(29, 170, 82, 0.34);
+  filter: saturate(1.06);
+}
+
+.whatsapp-icon {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+}
+
+.floating-whatsapp-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 0.78rem;
+  line-height: 1;
 }
 
 .back-to-top {
@@ -618,6 +645,30 @@ a {
 @media (max-width: 899px) {
   .nav-panel {
     display: block;
+  }
+
+  .floating-whatsapp {
+    width: 62px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .floating-whatsapp-label {
+    position: absolute;
+    right: calc(100% + 10px);
+    white-space: nowrap;
+    background: rgba(34, 34, 34, 0.82);
+    color: var(--white);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(6px);
+    transition: opacity var(--transition), transform var(--transition);
+  }
+
+  .floating-whatsapp:hover .floating-whatsapp-label,
+  .floating-whatsapp:focus-visible .floating-whatsapp-label {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
